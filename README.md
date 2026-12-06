@@ -52,9 +52,3 @@ Les tests démarrent Vite et le serveur fourni ; les ports 5173 et 3001 doivent 
 
 Les composants `Button` et `Dialog` proviennent du registre shadcn/ui, base Radix, style Nova. Leurs imports utilisent le helper `cn` local ; la modale conserve un défilement sur petit écran et ses libellés de fermeture sont traduits.
 
-## Remise
-
-Le PDF de l’énoncé demande un document texte contenant les réponses et un lien vers un dépôt Git accessible. Les réponses aux 61 questions sont dans `REPONSES.md` et dans les versions Word et PDF du dossier `rendu/`, qui contiennent également le lien du dépôt. Déposer le document dans l’activité Moodle du TP.
-
-Le serveur fourni est un serveur de démonstration et la session locale représente l’état du client. Une API déployée devrait authentifier et autoriser ses propres opérations.
-
