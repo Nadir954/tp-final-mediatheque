@@ -3,7 +3,7 @@ import { Link, useLocation, useParams } from "react-router";
 import { z } from "zod";
 import { loginPath, useAuthStore } from "@/features/auth";
 import { formatDueIn } from "@/shared/lib/format";
-import { HttpError } from "@/shared/lib/http";
+import { HttpError } from "@/shared/api/http";
 import { Button } from "@/shared/ui/Button";
 import { useBorrowBook } from "../api/mutations";
 import { bookQueries } from "../api/queries";

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router";
 import { Button } from "@/shared/ui/Button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/shared/ui/Dialog";
-import { Panel } from "@/shared/ui/Feedback";
+import { Panel } from "@/shared/ui/Panel";
 import { BookForm } from "../components/BookForm";
 
 export default function AdminPage() {

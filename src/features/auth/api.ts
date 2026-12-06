@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { http } from "@/shared/lib/http";
+import { http } from "@/shared/api/http";
 
 export const UserSchema = z.object({
   id: z.string(), email: z.email(), name: z.string(), role: z.enum(["member", "admin"]),

@@ -1,9 +1,9 @@
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import { useNavigate, useSearchParams } from "react-router";
-import { HttpError } from "@/shared/lib/http";
+import { HttpError } from "@/shared/api/http";
 import { Button } from "@/shared/ui/Button";
-import { Panel } from "@/shared/ui/Feedback";
+import { Panel } from "@/shared/ui/Panel";
 import { Field } from "@/shared/ui/Field";
 import { login } from "../api";
 import { safeRedirect } from "../navigation";

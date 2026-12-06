@@ -4,7 +4,7 @@ import { UserMenu, useAuthStore } from "@/features/auth";
 import { LoanCount } from "@/features/loans";
 import { ThemeToggle } from "@/features/theme";
 import { cn } from "@/shared/lib/utils";
-import { Spinner } from "@/shared/ui/Feedback";
+import { Spinner } from "@/shared/ui/Spinner";
 
 const navClass = ({ isActive }: { isActive: boolean }) => cn(
   "inline-flex min-h-10 items-center rounded-lg px-3 text-sm font-medium hover:bg-muted",

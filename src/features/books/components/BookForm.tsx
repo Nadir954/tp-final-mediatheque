@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { HttpError } from "@/shared/lib/http";
+import { HttpError } from "@/shared/api/http";
 import { Button } from "@/shared/ui/Button";
 import { Field, SelectField } from "@/shared/ui/Field";
 import { useCreateBook } from "../api/mutations";

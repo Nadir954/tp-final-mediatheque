@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { addDays, toIsoDate } from "@/shared/lib/format";
-import { http } from "@/shared/lib/http";
+import { http } from "@/shared/api/http";
 import type { CatalogSearch } from "../search";
 import { BookPageSchema, BookSchema } from "./schemas";
 import type { BookInput } from "./schemas";

@@ -1,7 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
 import { useSearchParams } from "react-router";
 import { cn } from "@/shared/lib/utils";
-import { ErrorView, Panel, Spinner } from "@/shared/ui/Feedback";
+import { ErrorView } from "@/shared/ui/ErrorView";
+import { Panel } from "@/shared/ui/Panel";
+import { Spinner } from "@/shared/ui/Spinner";
 import { bookQueries } from "../api/queries";
 import { BookGrid } from "../components/BookGrid";
 import { CatalogFilters } from "../components/CatalogFilters";

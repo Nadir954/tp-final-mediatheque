@@ -1,5 +1,7 @@
 # TP final Médiathèque — Réponses
 
+Dépôt Git public : https://github.com/Nadir954/tp-final-mediatheque
+
 Le document répond aux questions Q0.1 à Q14.4. Les étapes initiales décrivent le comportement attendu du code transitoire de l’énoncé. Le projet livré correspond à l’état final de l’application.
 
 ## Étape 0 — Configuration
@@ -52,7 +54,7 @@ Le document répond aux questions Q0.1 à Q14.4. Les étapes initiales décriven
 
 **Q4.2.** Un `setState` synchrone dans l’effet relance immédiatement un rendu après celui qui vient d’être validé. Pour un chargement piloté par une clé, on peut faire dériver l’état de la clé courante, le déclencher avant l’effet ou déléguer à une bibliothèque de requêtes.
 
-**Q4.3.** Le hook relance la requête quand le genre change, y compris vers un genre déjà visité. Le drapeau `ignore` écarte les réponses obsolètes sans interrompre le réseau. Il manque notamment le cache, la déduplication, l’annulation de la requête, la stratégie de nouvelles tentatives et l’invalidation après mutation.
+**Q4.3.** Le hook relance la requête quand le genre change, y compris vers un genre déjà visité : le message « Chargement… » réapparaît, car aucun cache ne conserve les résultats. Le drapeau `ignore` écarte les réponses obsolètes sans interrompre le réseau. Il manque notamment le cache, la déduplication, l’annulation de la requête, la stratégie de nouvelles tentatives et l’invalidation après mutation.
 
 **Q4.4.** Le statut décrit le résultat HTTP et le code distingue plusieurs causes métier pour un même statut. La fiche distingue les conflits d’emprunt et l’administration affiche le conflit d’ISBN sur son champ. La connexion distingue également un 401 d’une panne.
 
@@ -60,7 +62,7 @@ Le document répond aux questions Q0.1 à Q14.4. Les étapes initiales décriven
 
 **Q5.1.** TanStack Query fournit le cycle de vie, les statuts, `refetch` et les nouvelles tentatives. Chaque requête écrit sous sa clé et peut utiliser un `AbortSignal`, ce qui isole les réponses de genres différents.
 
-**Q5.2.** `isPending` indique l’absence de données utilisables dans l’état de requête. `isFetching` indique une requête en cours. De retour sur un genre encore en cache mais périmé, les données restent visibles et `isFetching` peut être vrai avec `isPending` faux. Si elles sont encore fraîches, aucune requête n’est nécessaire.
+**Q5.2.** `isPending` indique que la requête est au statut `pending`, avant un premier succès ou une première erreur. `isFetching` indique une requête en cours. De retour sur un genre encore en cache mais périmé, les données restent visibles et `isFetching` peut être vrai avec `isPending` faux. Si elles sont encore fraîches, aucune requête n’est nécessaire. Dans E5.3, avec le `staleTime` par défaut de zéro et une entrée encore en cache, `isPending` est faux et `isFetching` est vrai pendant la nouvelle requête.
 
 **Q5.3.** `staleTime` fixe la durée de fraîcheur. `gcTime` règle combien de temps une entrée inactive reste en mémoire. Un cache trop longtemps considéré frais peut présenter un exemplaire comme disponible alors qu’il vient d’être emprunté.
 
@@ -112,7 +114,7 @@ Le document répond aux questions Q0.1 à Q14.4. Les étapes initiales décriven
 
 **Q10.3.** Un cookie `HttpOnly`, `Secure` et doté d’un `SameSite` adapté évite la lecture directe par JavaScript. Le serveur doit aussi traiter le risque CSRF selon l’architecture. Le stockage local expose la valeur à JavaScript sur l’origine.
 
-**Q10.4.** Le formulaire de connexion comporte deux saisies et un message serveur. Une Action React, `useActionState` et `useFormStatus` couvrent ce flux. Le formulaire du catalogue a besoin de davantage de validation et de messages par champ.
+**Q10.4.** Le formulaire de connexion comporte deux saisies et un message serveur. Une Action React, `useActionState` et `useFormStatus` couvrent ce flux. Le formulaire d’ajout de livre en administration a besoin de davantage de validation et de messages par champ.
 
 **Q10.5.** Oui. Le thème synchronise une préférence React avec une ressource externe, la classe de `document.documentElement`. À l’étape 3, la liste filtrée est une valeur dérivée des entrées du rendu et n’a pas besoin d’être synchronisée par effet.
 
@@ -152,5 +154,5 @@ Le document répond aux questions Q0.1 à Q14.4. Les étapes initiales décriven
 
 **Q14.3.** Un nouveau client empêche une entrée de cache ou une mutation d’un autre scénario de modifier le résultat du test. Désactiver les retries évite aussi d’attendre plusieurs demandes avant de vérifier une erreur attendue.
 
-**Q14.4.** Les tests de formatage, schémas et paramètres URL sont unitaires. Les écrans catalogue, connexion, administration et emprunts sont testés en intégration avec le vrai routeur et des réponses HTTP simulées. Un scénario Playwright avec le serveur fourni vérifierait le navigateur réel, le proxy, la persistance, les écritures sur disque et le parcours de Tom de la connexion au retour.
+**Q14.4.** Les tests de formatage, schémas et paramètres URL sont unitaires. Les écrans catalogue, connexion, administration et emprunts sont testés en intégration avec le vrai routeur et des réponses HTTP simulées. Les six scénarios Playwright ajoutés dans `e2e/mediatheque.spec.ts` couvrent aussi le navigateur réel, le proxy, la persistance, les écritures sur une base isolée et le parcours de Tom de la connexion au retour. Il resterait notamment à couvrir plusieurs navigateurs, les petits écrans et les courses entre plusieurs lecteurs.
 

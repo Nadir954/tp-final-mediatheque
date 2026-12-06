@@ -5,7 +5,7 @@ import type { RouteObject } from "react-router";
 import { LoginPage, RequireAuth } from "@/features/auth";
 import { BookPage, CatalogPage, bookLoader, loadAdminPage } from "@/features/books";
 import { LoansPage } from "@/features/loans";
-import { Spinner } from "@/shared/ui/Feedback";
+import { Spinner } from "@/shared/ui/Spinner";
 import { RootLayout } from "./RootLayout";
 import { RouteError } from "./RouteError";
 
@@ -25,7 +25,7 @@ export function createRoutes(queryClient: QueryClient): RouteObject[] {
         { element: <RequireAuth role="admin" />, children: [{
           path: "admin", element: <Suspense fallback={<Spinner />}><AdminPage /></Suspense>,
         }] },
-        { path: "*", loader: () => { throw data("Cette adresse ne mène nulle part.", { status: 404 }); } },
+        { path: "*", element: null, loader: () => { throw data("Cette adresse ne mène nulle part.", { status: 404 }); } },
       ],
     }],
   }];

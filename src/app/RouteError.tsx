@@ -1,5 +1,6 @@
 import { Link, isRouteErrorResponse, useRevalidator, useRouteError } from "react-router";
-import { ErrorView, Panel } from "@/shared/ui/Feedback";
+import { ErrorView } from "@/shared/ui/ErrorView";
+import { Panel } from "@/shared/ui/Panel";
 
 export function RouteError() {
   const error = useRouteError();

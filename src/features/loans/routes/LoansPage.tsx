@@ -6,7 +6,7 @@ import type { Book } from "@/features/books";
 import { daysUntil, formatDate, formatDueIn } from "@/shared/lib/format";
 import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/Button";
-import { Panel } from "@/shared/ui/Feedback";
+import { Panel } from "@/shared/ui/Panel";
 
 function LoanRow({ book, onReturn, pending }: { book: Book; onReturn: () => void; pending: boolean }) {
   const late = book.dueDate !== null && daysUntil(book.dueDate) < 0;

@@ -1,7 +1,7 @@
 import type { QueryClient } from "@tanstack/react-query";
 import { data } from "react-router";
 import type { LoaderFunctionArgs } from "react-router";
-import { HttpError } from "@/shared/lib/http";
+import { HttpError } from "@/shared/api/http";
 import { bookQueries } from "../api/queries";
 
 export function bookLoader(queryClient: QueryClient) {
